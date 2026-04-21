@@ -1,0 +1,1737 @@
+2026/03/27 11:20:03 - mmengine - INFO - 
+------------------------------------------------------------
+System environment:
+    sys.platform: win32
+    Python: 3.8.20 (default, Oct  3 2024, 15:19:54) [MSC v.1929 64 bit (AMD64)]
+    CUDA available: True
+    MUSA available: False
+    numpy_random_seed: 1166157161
+    GPU 0: NVIDIA GeForce RTX 3050 Ti Laptop GPU
+    CUDA_HOME: C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v11.8
+    NVCC: Cuda compilation tools, release 11.8, V11.8.89
+    MSVC: 用于 x64 的 Microsoft (R) C/C++ 优化编译器 19.44.35219 版
+    GCC: n/a
+    PyTorch: 2.0.1
+    PyTorch compiling details: PyTorch built with:
+  - C++ Version: 199711
+  - MSVC 193431937
+  - Intel(R) Math Kernel Library Version 2020.0.2 Product Build 20200624 for Intel(R) 64 architecture applications
+  - Intel(R) MKL-DNN v2.7.3 (Git Hash 6dbeffbae1f23cbbeae17adb7b5b13f1f37c080e)
+  - OpenMP 2019
+  - LAPACK is enabled (usually provided by MKL)
+  - CPU capability usage: AVX2
+  - CUDA Runtime 11.8
+  - NVCC architecture flags: -gencode;arch=compute_37,code=sm_37;-gencode;arch=compute_50,code=sm_50;-gencode;arch=compute_60,code=sm_60;-gencode;arch=compute_61,code=sm_61;-gencode;arch=compute_70,code=sm_70;-gencode;arch=compute_75,code=sm_75;-gencode;arch=compute_80,code=sm_80;-gencode;arch=compute_86,code=sm_86;-gencode;arch=compute_90,code=sm_90;-gencode;arch=compute_37,code=compute_37
+  - CuDNN 8.7
+  - Magma 2.5.4
+  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, CUDA_VERSION=11.8, CUDNN_VERSION=8.7.0, CXX_COMPILER=C:/cb/pytorch_1000000000000/work/tmp_bin/sccache-cl.exe, CXX_FLAGS=/DWIN32 /D_WINDOWS /GR /EHsc /w /bigobj /FS -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DLIBKINETO_NOCUPTI -DLIBKINETO_NOROCTRACER -DUSE_FBGEMM -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, PERF_WITH_AVX512=1, TORCH_DISABLE_GPU_ASSERTS=OFF, TORCH_VERSION=2.0.1, USE_CUDA=ON, USE_CUDNN=ON, USE_EXCEPTION_PTR=1, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=OFF, USE_NNPACK=OFF, USE_OPENMP=ON, USE_ROCM=OFF, 
+
+    TorchVision: 0.15.2
+    OpenCV: 4.12.0
+    MMEngine: 0.11.0rc0
+
+Runtime environment:
+    cudnn_benchmark: False
+    mp_cfg: {'mp_start_method': 'fork', 'opencv_num_threads': 0}
+    dist_cfg: {'backend': 'nccl'}
+    seed: 1166157161
+    Distributed launcher: none
+    Distributed training: False
+    GPU number: 1
+------------------------------------------------------------
+
+2026/03/27 11:20:04 - mmengine - INFO - Config:
+angle_version = 'le90'
+backend_args = None
+base_lr = 0.00025
+batch_shapes_cfg = None
+checkpoint = 'https://download.openmmlab.com/mmclassification/v0/resnet/resnet50_8xb32_in1k_20210831-ea4938fc.pth'
+custom_hooks = [
+    dict(
+        ema_type='ExpMomentumEMA',
+        momentum=0.0002,
+        priority=49,
+        strict_load=False,
+        type='EMAHook',
+        update_buffers=True),
+]
+custom_imports = dict(
+    allow_failed_imports=False, imports=[
+        'mmpretrain.models.backbones',
+    ])
+data_root = 'data/split_ss_dota/'
+dataset_type = 'YOLOv5DOTADataset'
+deepen_factor = 1.0
+default_hooks = dict(
+    checkpoint=dict(
+        interval=1, max_keep_ckpts=2, save_best='auto', type='CheckpointHook'),
+    logger=dict(interval=10, type='LoggerHook'),
+    param_scheduler=dict(type='ParamSchedulerHook'),
+    sampler_seed=dict(type='DistSamplerSeedHook'),
+    timer=dict(type='IterTimerHook'),
+    visualization=dict(type='mmdet.DetVisualizationHook'))
+default_scope = 'mmyolo'
+dsl_topk = 13
+env_cfg = dict(
+    cudnn_benchmark=False,
+    dist_cfg=dict(backend='nccl'),
+    mp_cfg=dict(mp_start_method='fork', opencv_num_threads=0))
+img_scale = (
+    320,
+    320,
+)
+last_stage_out_channels = 1024
+launcher = 'none'
+load_from = None
+log_level = 'INFO'
+log_processor = dict(by_epoch=True, type='LogProcessor', window_size=50)
+loss_bbox_weight = 2.0
+loss_cls_weight = 1.0
+lr_start_factor = 1e-05
+max_epochs = 30
+max_keep_ckpts = 2
+model = dict(
+    backbone=dict(
+        act_cfg=dict(inplace=True, type='SiLU'),
+        arch='P5',
+        deepen_factor=1.0,
+        init_cfg=dict(
+            checkpoint=
+            'https://download.openmmlab.com/mmclassification/v0/resnet/resnet50_8xb32_in1k_20210831-ea4938fc.pth',
+            prefix='backbone.',
+            type='Pretrained'),
+        last_stage_out_channels=1024,
+        norm_cfg=dict(type='BN'),
+        type='YOLOv8CSPDarknet',
+        widen_factor=1.0),
+    bbox_head=dict(
+        angle_coder=dict(type='mmrotate.PseudoAngleCoder'),
+        angle_version='le90',
+        bbox_coder=dict(angle_version='le90', type='DistanceAnglePointCoder'),
+        head_module=dict(
+            act_cfg=dict(inplace=True, type='SiLU'),
+            feat_channels=256,
+            featmap_strides=[
+                8,
+                16,
+                32,
+            ],
+            in_channels=256,
+            norm_cfg=dict(type='BN'),
+            num_classes=15,
+            pred_kernel_size=1,
+            share_conv=True,
+            stacked_convs=2,
+            type='RTMDetRotatedSepBNHeadModule',
+            widen_factor=1.0),
+        loss_angle=None,
+        loss_bbox=dict(
+            loss_weight=2.0, mode='linear', type='mmrotate.RotatedIoULoss'),
+        loss_cls=dict(
+            beta=2.0,
+            loss_weight=1.0,
+            type='mmdet.QualityFocalLoss',
+            use_sigmoid=True),
+        prior_generator=dict(
+            offset=0, strides=[
+                8,
+                16,
+                32,
+            ], type='mmdet.MlvlPointGenerator'),
+        type='RTMDetRotatedHead',
+        use_hbbox_loss=False),
+    data_preprocessor=dict(
+        bgr_to_rgb=False,
+        mean=[
+            103.53,
+            116.28,
+            123.675,
+        ],
+        std=[
+            57.375,
+            57.12,
+            58.395,
+        ],
+        type='YOLOv5DetDataPreprocessor'),
+    neck=dict(
+        act_cfg=dict(inplace=True, type='SiLU'),
+        deepen_factor=1.0,
+        in_channels=[
+            256,
+            512,
+            1024,
+        ],
+        norm_cfg=dict(type='BN'),
+        num_csp_blocks=3,
+        out_channels=[
+            256,
+            512,
+            1024,
+        ],
+        type='YOLOv8PAFPN',
+        widen_factor=1.0),
+    test_cfg=dict(
+        decode_with_angle=True,
+        max_per_img=500,
+        multi_label=True,
+        nms=dict(iou_threshold=0.1, type='nms_rotated'),
+        nms_pre=5000,
+        score_thr=0.05),
+    train_cfg=dict(
+        allowed_border=-1,
+        assigner=dict(
+            batch_iou=False,
+            iou_calculator=dict(type='mmrotate.RBboxOverlaps2D'),
+            num_classes=15,
+            topk=13,
+            type='BatchDynamicSoftLabelAssigner'),
+        debug=False,
+        pos_weight=-1),
+    type='YOLODetector')
+model_test_cfg = dict(
+    decode_with_angle=True,
+    max_per_img=500,
+    multi_label=True,
+    nms=dict(iou_threshold=0.1, type='nms_rotated'),
+    nms_pre=5000,
+    score_thr=0.05)
+norm_cfg = dict(type='BN')
+num_classes = 15
+optim_wrapper = dict(
+    optimizer=dict(lr=0.00025, type='AdamW', weight_decay=0.05),
+    paramwise_cfg=dict(
+        bias_decay_mult=0, bypass_duplicate=True, norm_decay_mult=0),
+    type='OptimWrapper')
+param_scheduler = [
+    dict(
+        begin=0, by_epoch=False, end=1000, start_factor=1e-05,
+        type='LinearLR'),
+    dict(
+        T_max=15,
+        begin=15,
+        by_epoch=True,
+        convert_to_iter_based=True,
+        end=30,
+        eta_min=1.25e-05,
+        type='CosineAnnealingLR'),
+]
+persistent_workers = False
+qfl_beta = 2.0
+random_rotate_ratio = 0.5
+resume = False
+rotate_rect_obj_labels = [
+    9,
+    11,
+]
+save_checkpoint_intervals = 1
+strides = [
+    8,
+    16,
+    32,
+]
+submission_dir = './work_dirs/rtmdet-r_l_syncbn_fast_2xb4-36e_dota/submission'
+test_cfg = dict(type='TestLoop')
+test_data_prefix = 'test/images/'
+test_dataloader = dict(
+    batch_size=2,
+    dataset=dict(
+        ann_file='val/annfiles/',
+        batch_shapes_cfg=None,
+        data_prefix=dict(img_path='val/images/'),
+        data_root='data/split_ss_dota/',
+        pipeline=[
+            dict(backend_args=None, type='LoadImageFromFile'),
+            dict(keep_ratio=True, scale=(
+                320,
+                320,
+            ), type='mmdet.Resize'),
+            dict(
+                pad_val=dict(img=(
+                    114,
+                    114,
+                    114,
+                )),
+                size=(
+                    320,
+                    320,
+                ),
+                type='mmdet.Pad'),
+            dict(
+                _scope_='mmdet',
+                box_type='qbox',
+                type='LoadAnnotations',
+                with_bbox=True),
+            dict(
+                box_type_mapping=dict(gt_bboxes='rbox'),
+                type='mmrotate.ConvertBoxType'),
+            dict(
+                meta_keys=(
+                    'img_id',
+                    'img_path',
+                    'ori_shape',
+                    'img_shape',
+                    'scale_factor',
+                ),
+                type='mmdet.PackDetInputs'),
+        ],
+        test_mode=True,
+        type='YOLOv5DOTADataset'),
+    drop_last=False,
+    num_workers=0,
+    persistent_workers=False,
+    pin_memory=False,
+    sampler=dict(shuffle=False, type='DefaultSampler'))
+test_evaluator = dict(metric='mAP', type='mmrotate.DOTAMetric')
+test_pipeline = [
+    dict(backend_args=None, type='LoadImageFromFile'),
+    dict(keep_ratio=True, scale=(
+        320,
+        320,
+    ), type='mmdet.Resize'),
+    dict(
+        pad_val=dict(img=(
+            114,
+            114,
+            114,
+        )),
+        size=(
+            320,
+            320,
+        ),
+        type='mmdet.Pad'),
+    dict(
+        meta_keys=(
+            'img_id',
+            'img_path',
+            'ori_shape',
+            'img_shape',
+            'scale_factor',
+        ),
+        type='mmdet.PackDetInputs'),
+]
+train_ann_file = 'train/annfiles/'
+train_batch_size_per_gpu = 2
+train_cfg = dict(max_epochs=30, type='EpochBasedTrainLoop', val_interval=1)
+train_data_prefix = 'train/images/'
+train_dataloader = dict(
+    batch_size=2,
+    collate_fn=dict(type='yolov5_collate'),
+    dataset=dict(
+        ann_file='train/annfiles/',
+        data_prefix=dict(img_path='train/images/'),
+        data_root='data/split_ss_dota/',
+        filter_cfg=dict(filter_empty_gt=True),
+        pipeline=[
+            dict(backend_args=None, type='LoadImageFromFile'),
+            dict(box_type='qbox', type='LoadAnnotations', with_bbox=True),
+            dict(
+                box_type_mapping=dict(gt_bboxes='rbox'),
+                type='mmrotate.ConvertBoxType'),
+            dict(keep_ratio=True, scale=(
+                320,
+                320,
+            ), type='mmdet.Resize'),
+            dict(
+                direction=[
+                    'horizontal',
+                    'vertical',
+                    'diagonal',
+                ],
+                prob=0.75,
+                type='mmdet.RandomFlip'),
+            dict(
+                angle_range=180,
+                prob=0.5,
+                rect_obj_labels=[
+                    9,
+                    11,
+                ],
+                rotate_type='mmrotate.Rotate',
+                type='mmrotate.RandomRotate'),
+            dict(
+                pad_val=dict(img=(
+                    114,
+                    114,
+                    114,
+                )),
+                size=(
+                    320,
+                    320,
+                ),
+                type='mmdet.Pad'),
+            dict(angle_version='le90', type='RegularizeRotatedBox'),
+            dict(type='mmdet.PackDetInputs'),
+        ],
+        type='YOLOv5DOTADataset'),
+    num_workers=0,
+    persistent_workers=False,
+    pin_memory=False,
+    sampler=dict(shuffle=False, type='DefaultSampler'))
+train_num_workers = 0
+train_pipeline = [
+    dict(backend_args=None, type='LoadImageFromFile'),
+    dict(box_type='qbox', type='LoadAnnotations', with_bbox=True),
+    dict(
+        box_type_mapping=dict(gt_bboxes='rbox'),
+        type='mmrotate.ConvertBoxType'),
+    dict(keep_ratio=True, scale=(
+        320,
+        320,
+    ), type='mmdet.Resize'),
+    dict(
+        direction=[
+            'horizontal',
+            'vertical',
+            'diagonal',
+        ],
+        prob=0.75,
+        type='mmdet.RandomFlip'),
+    dict(
+        angle_range=180,
+        prob=0.5,
+        rect_obj_labels=[
+            9,
+            11,
+        ],
+        rotate_type='mmrotate.Rotate',
+        type='mmrotate.RandomRotate'),
+    dict(
+        pad_val=dict(img=(
+            114,
+            114,
+            114,
+        )),
+        size=(
+            320,
+            320,
+        ),
+        type='mmdet.Pad'),
+    dict(angle_version='le90', type='RegularizeRotatedBox'),
+    dict(type='mmdet.PackDetInputs'),
+]
+val_ann_file = 'val/annfiles/'
+val_batch_size_per_gpu = 2
+val_cfg = dict(type='ValLoop')
+val_data_prefix = 'val/images/'
+val_dataloader = dict(
+    batch_size=2,
+    dataset=dict(
+        ann_file='val/annfiles/',
+        batch_shapes_cfg=None,
+        data_prefix=dict(img_path='val/images/'),
+        data_root='data/split_ss_dota/',
+        pipeline=[
+            dict(backend_args=None, type='LoadImageFromFile'),
+            dict(keep_ratio=True, scale=(
+                320,
+                320,
+            ), type='mmdet.Resize'),
+            dict(
+                pad_val=dict(img=(
+                    114,
+                    114,
+                    114,
+                )),
+                size=(
+                    320,
+                    320,
+                ),
+                type='mmdet.Pad'),
+            dict(
+                _scope_='mmdet',
+                box_type='qbox',
+                type='LoadAnnotations',
+                with_bbox=True),
+            dict(
+                box_type_mapping=dict(gt_bboxes='rbox'),
+                type='mmrotate.ConvertBoxType'),
+            dict(
+                meta_keys=(
+                    'img_id',
+                    'img_path',
+                    'ori_shape',
+                    'img_shape',
+                    'scale_factor',
+                ),
+                type='mmdet.PackDetInputs'),
+        ],
+        test_mode=True,
+        type='YOLOv5DOTADataset'),
+    drop_last=False,
+    num_workers=0,
+    persistent_workers=False,
+    pin_memory=False,
+    sampler=dict(shuffle=False, type='DefaultSampler'))
+val_evaluator = dict(metric='mAP', type='mmrotate.DOTAMetric')
+val_num_workers = 0
+val_pipeline = [
+    dict(backend_args=None, type='LoadImageFromFile'),
+    dict(keep_ratio=True, scale=(
+        320,
+        320,
+    ), type='mmdet.Resize'),
+    dict(
+        pad_val=dict(img=(
+            114,
+            114,
+            114,
+        )),
+        size=(
+            320,
+            320,
+        ),
+        type='mmdet.Pad'),
+    dict(
+        _scope_='mmdet',
+        box_type='qbox',
+        type='LoadAnnotations',
+        with_bbox=True),
+    dict(
+        box_type_mapping=dict(gt_bboxes='rbox'),
+        type='mmrotate.ConvertBoxType'),
+    dict(
+        meta_keys=(
+            'img_id',
+            'img_path',
+            'ori_shape',
+            'img_shape',
+            'scale_factor',
+        ),
+        type='mmdet.PackDetInputs'),
+]
+vis_backends = [
+    dict(type='LocalVisBackend'),
+]
+visualizer = dict(
+    name='visualizer',
+    type='mmrotate.RotLocalVisualizer',
+    vis_backends=[
+        dict(type='LocalVisBackend'),
+    ])
+weight_decay = 0.05
+widen_factor = 1.0
+work_dir = './work_dirs\\rtmdet-r_l_syncbn_fast_2xb4-36e_dota'
+
+2026/03/27 11:20:06 - mmengine - INFO - Distributed training is not used, all SyncBatchNorm (SyncBN) layers in the model will be automatically reverted to BatchNormXd layers if they are used.
+2026/03/27 11:20:06 - mmengine - INFO - Hooks will be executed in the following order:
+before_run:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(49          ) EMAHook                            
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+after_load_checkpoint:
+(49          ) EMAHook                            
+ -------------------- 
+before_train:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(49          ) EMAHook                            
+(NORMAL      ) IterTimerHook                      
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+before_train_epoch:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(NORMAL      ) DistSamplerSeedHook                
+ -------------------- 
+before_train_iter:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+after_train_iter:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(49          ) EMAHook                            
+(NORMAL      ) IterTimerHook                      
+(BELOW_NORMAL) LoggerHook                         
+(LOW         ) ParamSchedulerHook                 
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+after_train_epoch:
+(NORMAL      ) IterTimerHook                      
+(LOW         ) ParamSchedulerHook                 
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+before_val:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+before_val_epoch:
+(49          ) EMAHook                            
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+before_val_iter:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+after_val_iter:
+(NORMAL      ) IterTimerHook                      
+(NORMAL      ) DetVisualizationHook               
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+after_val_epoch:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(49          ) EMAHook                            
+(NORMAL      ) IterTimerHook                      
+(BELOW_NORMAL) LoggerHook                         
+(LOW         ) ParamSchedulerHook                 
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+after_val:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+before_save_checkpoint:
+(49          ) EMAHook                            
+ -------------------- 
+after_train:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+before_test:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+before_test_epoch:
+(49          ) EMAHook                            
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+before_test_iter:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+after_test_iter:
+(NORMAL      ) IterTimerHook                      
+(NORMAL      ) DetVisualizationHook               
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+after_test_epoch:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(49          ) EMAHook                            
+(NORMAL      ) IterTimerHook                      
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+after_test:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+after_run:
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stem.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stem.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage1.0.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage1.0.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage1.1.main_conv.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage1.1.main_conv.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage1.1.final_conv.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage1.1.final_conv.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage1.1.blocks.0.conv1.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage1.1.blocks.0.conv1.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage1.1.blocks.0.conv2.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage1.1.blocks.0.conv2.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage1.1.blocks.1.conv1.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage1.1.blocks.1.conv1.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage1.1.blocks.1.conv2.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage1.1.blocks.1.conv2.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage1.1.blocks.2.conv1.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage1.1.blocks.2.conv1.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage1.1.blocks.2.conv2.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage1.1.blocks.2.conv2.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage2.0.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage2.0.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage2.1.main_conv.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage2.1.main_conv.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage2.1.final_conv.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage2.1.final_conv.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.0.conv1.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.0.conv1.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.0.conv2.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.0.conv2.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.1.conv1.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.1.conv1.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.1.conv2.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.1.conv2.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.2.conv1.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.2.conv1.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.2.conv2.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.2.conv2.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.3.conv1.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.3.conv1.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.3.conv2.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.3.conv2.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.4.conv1.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.4.conv1.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.4.conv2.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.4.conv2.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.5.conv1.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.5.conv1.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.5.conv2.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.5.conv2.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage3.0.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage3.0.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage3.1.main_conv.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage3.1.main_conv.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage3.1.final_conv.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage3.1.final_conv.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.0.conv1.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.0.conv1.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.0.conv2.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.0.conv2.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.1.conv1.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.1.conv1.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.1.conv2.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.1.conv2.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.2.conv1.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.2.conv1.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.2.conv2.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.2.conv2.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.3.conv1.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.3.conv1.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.3.conv2.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.3.conv2.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.4.conv1.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.4.conv1.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.4.conv2.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.4.conv2.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.5.conv1.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.5.conv1.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.5.conv2.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.5.conv2.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage4.0.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage4.0.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage4.1.main_conv.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage4.1.main_conv.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage4.1.final_conv.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage4.1.final_conv.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage4.1.blocks.0.conv1.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage4.1.blocks.0.conv1.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage4.1.blocks.0.conv2.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage4.1.blocks.0.conv2.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage4.1.blocks.1.conv1.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage4.1.blocks.1.conv1.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage4.1.blocks.1.conv2.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage4.1.blocks.1.conv2.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage4.1.blocks.2.conv1.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage4.1.blocks.2.conv1.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage4.1.blocks.2.conv2.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage4.1.blocks.2.conv2.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage4.2.conv1.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage4.2.conv1.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage4.2.conv2.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- backbone.stage4.2.conv2.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.top_down_layers.0.main_conv.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.top_down_layers.0.main_conv.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.top_down_layers.0.final_conv.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.top_down_layers.0.final_conv.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.top_down_layers.0.blocks.0.conv1.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.top_down_layers.0.blocks.0.conv1.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.top_down_layers.0.blocks.0.conv2.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.top_down_layers.0.blocks.0.conv2.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.top_down_layers.0.blocks.1.conv1.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.top_down_layers.0.blocks.1.conv1.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.top_down_layers.0.blocks.1.conv2.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.top_down_layers.0.blocks.1.conv2.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.top_down_layers.0.blocks.2.conv1.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.top_down_layers.0.blocks.2.conv1.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.top_down_layers.0.blocks.2.conv2.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.top_down_layers.0.blocks.2.conv2.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.top_down_layers.1.main_conv.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.top_down_layers.1.main_conv.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.top_down_layers.1.final_conv.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.top_down_layers.1.final_conv.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.top_down_layers.1.blocks.0.conv1.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.top_down_layers.1.blocks.0.conv1.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.top_down_layers.1.blocks.0.conv2.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.top_down_layers.1.blocks.0.conv2.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.top_down_layers.1.blocks.1.conv1.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.top_down_layers.1.blocks.1.conv1.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.top_down_layers.1.blocks.1.conv2.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.top_down_layers.1.blocks.1.conv2.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.top_down_layers.1.blocks.2.conv1.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.top_down_layers.1.blocks.2.conv1.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.top_down_layers.1.blocks.2.conv2.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.top_down_layers.1.blocks.2.conv2.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.downsample_layers.0.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.downsample_layers.0.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.downsample_layers.1.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.downsample_layers.1.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.bottom_up_layers.0.main_conv.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.bottom_up_layers.0.main_conv.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.bottom_up_layers.0.final_conv.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.bottom_up_layers.0.final_conv.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.bottom_up_layers.0.blocks.0.conv1.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.bottom_up_layers.0.blocks.0.conv1.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.bottom_up_layers.0.blocks.0.conv2.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.bottom_up_layers.0.blocks.0.conv2.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.bottom_up_layers.0.blocks.1.conv1.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.bottom_up_layers.0.blocks.1.conv1.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.bottom_up_layers.0.blocks.1.conv2.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.bottom_up_layers.0.blocks.1.conv2.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.bottom_up_layers.0.blocks.2.conv1.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.bottom_up_layers.0.blocks.2.conv1.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.bottom_up_layers.0.blocks.2.conv2.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.bottom_up_layers.0.blocks.2.conv2.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.bottom_up_layers.1.main_conv.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.bottom_up_layers.1.main_conv.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.bottom_up_layers.1.final_conv.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.bottom_up_layers.1.final_conv.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.bottom_up_layers.1.blocks.0.conv1.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.bottom_up_layers.1.blocks.0.conv1.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.bottom_up_layers.1.blocks.0.conv2.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.bottom_up_layers.1.blocks.0.conv2.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.bottom_up_layers.1.blocks.1.conv1.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.bottom_up_layers.1.blocks.1.conv1.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.bottom_up_layers.1.blocks.1.conv2.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.bottom_up_layers.1.blocks.1.conv2.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.bottom_up_layers.1.blocks.2.conv1.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.bottom_up_layers.1.blocks.2.conv1.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.bottom_up_layers.1.blocks.2.conv2.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- neck.bottom_up_layers.1.blocks.2.conv2.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- bbox_head.head_module.cls_convs.0.0.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- bbox_head.head_module.cls_convs.0.0.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- bbox_head.head_module.cls_convs.0.1.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- bbox_head.head_module.cls_convs.0.1.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - WARNING - bbox_head.head_module.cls_convs.1.0.conv is duplicate. It is skipped since bypass_duplicate=True
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- bbox_head.head_module.cls_convs.1.0.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- bbox_head.head_module.cls_convs.1.0.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - WARNING - bbox_head.head_module.cls_convs.1.1.conv is duplicate. It is skipped since bypass_duplicate=True
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- bbox_head.head_module.cls_convs.1.1.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- bbox_head.head_module.cls_convs.1.1.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - WARNING - bbox_head.head_module.cls_convs.2.0.conv is duplicate. It is skipped since bypass_duplicate=True
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- bbox_head.head_module.cls_convs.2.0.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- bbox_head.head_module.cls_convs.2.0.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - WARNING - bbox_head.head_module.cls_convs.2.1.conv is duplicate. It is skipped since bypass_duplicate=True
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- bbox_head.head_module.cls_convs.2.1.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- bbox_head.head_module.cls_convs.2.1.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- bbox_head.head_module.reg_convs.0.0.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- bbox_head.head_module.reg_convs.0.0.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- bbox_head.head_module.reg_convs.0.1.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- bbox_head.head_module.reg_convs.0.1.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - WARNING - bbox_head.head_module.reg_convs.1.0.conv is duplicate. It is skipped since bypass_duplicate=True
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- bbox_head.head_module.reg_convs.1.0.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- bbox_head.head_module.reg_convs.1.0.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - WARNING - bbox_head.head_module.reg_convs.1.1.conv is duplicate. It is skipped since bypass_duplicate=True
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- bbox_head.head_module.reg_convs.1.1.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- bbox_head.head_module.reg_convs.1.1.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - WARNING - bbox_head.head_module.reg_convs.2.0.conv is duplicate. It is skipped since bypass_duplicate=True
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- bbox_head.head_module.reg_convs.2.0.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- bbox_head.head_module.reg_convs.2.0.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - WARNING - bbox_head.head_module.reg_convs.2.1.conv is duplicate. It is skipped since bypass_duplicate=True
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- bbox_head.head_module.reg_convs.2.1.bn.weight:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- bbox_head.head_module.reg_convs.2.1.bn.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- bbox_head.head_module.rtm_cls.0.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- bbox_head.head_module.rtm_cls.1.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- bbox_head.head_module.rtm_cls.2.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- bbox_head.head_module.rtm_reg.0.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- bbox_head.head_module.rtm_reg.1.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- bbox_head.head_module.rtm_reg.2.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- bbox_head.head_module.rtm_ang.0.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- bbox_head.head_module.rtm_ang.1.bias:weight_decay=0.0
+2026/03/27 11:20:08 - mmengine - INFO - paramwise_options -- bbox_head.head_module.rtm_ang.2.bias:weight_decay=0.0
+2026/03/27 11:20:09 - mmengine - INFO - load backbone. in model from: https://download.openmmlab.com/mmclassification/v0/resnet/resnet50_8xb32_in1k_20210831-ea4938fc.pth
+2026/03/27 11:20:09 - mmengine - WARNING - The model and loaded state dict do not match exactly
+
+unexpected key in source state_dict: conv1.weight, bn1.weight, bn1.bias, bn1.running_mean, bn1.running_var, bn1.num_batches_tracked, layer1.0.conv1.weight, layer1.0.bn1.weight, layer1.0.bn1.bias, layer1.0.bn1.running_mean, layer1.0.bn1.running_var, layer1.0.bn1.num_batches_tracked, layer1.0.conv2.weight, layer1.0.bn2.weight, layer1.0.bn2.bias, layer1.0.bn2.running_mean, layer1.0.bn2.running_var, layer1.0.bn2.num_batches_tracked, layer1.0.conv3.weight, layer1.0.bn3.weight, layer1.0.bn3.bias, layer1.0.bn3.running_mean, layer1.0.bn3.running_var, layer1.0.bn3.num_batches_tracked, layer1.0.downsample.0.weight, layer1.0.downsample.1.weight, layer1.0.downsample.1.bias, layer1.0.downsample.1.running_mean, layer1.0.downsample.1.running_var, layer1.0.downsample.1.num_batches_tracked, layer1.1.conv1.weight, layer1.1.bn1.weight, layer1.1.bn1.bias, layer1.1.bn1.running_mean, layer1.1.bn1.running_var, layer1.1.bn1.num_batches_tracked, layer1.1.conv2.weight, layer1.1.bn2.weight, layer1.1.bn2.bias, layer1.1.bn2.running_mean, layer1.1.bn2.running_var, layer1.1.bn2.num_batches_tracked, layer1.1.conv3.weight, layer1.1.bn3.weight, layer1.1.bn3.bias, layer1.1.bn3.running_mean, layer1.1.bn3.running_var, layer1.1.bn3.num_batches_tracked, layer1.2.conv1.weight, layer1.2.bn1.weight, layer1.2.bn1.bias, layer1.2.bn1.running_mean, layer1.2.bn1.running_var, layer1.2.bn1.num_batches_tracked, layer1.2.conv2.weight, layer1.2.bn2.weight, layer1.2.bn2.bias, layer1.2.bn2.running_mean, layer1.2.bn2.running_var, layer1.2.bn2.num_batches_tracked, layer1.2.conv3.weight, layer1.2.bn3.weight, layer1.2.bn3.bias, layer1.2.bn3.running_mean, layer1.2.bn3.running_var, layer1.2.bn3.num_batches_tracked, layer2.0.conv1.weight, layer2.0.bn1.weight, layer2.0.bn1.bias, layer2.0.bn1.running_mean, layer2.0.bn1.running_var, layer2.0.bn1.num_batches_tracked, layer2.0.conv2.weight, layer2.0.bn2.weight, layer2.0.bn2.bias, layer2.0.bn2.running_mean, layer2.0.bn2.running_var, layer2.0.bn2.num_batches_tracked, layer2.0.conv3.weight, layer2.0.bn3.weight, layer2.0.bn3.bias, layer2.0.bn3.running_mean, layer2.0.bn3.running_var, layer2.0.bn3.num_batches_tracked, layer2.0.downsample.0.weight, layer2.0.downsample.1.weight, layer2.0.downsample.1.bias, layer2.0.downsample.1.running_mean, layer2.0.downsample.1.running_var, layer2.0.downsample.1.num_batches_tracked, layer2.1.conv1.weight, layer2.1.bn1.weight, layer2.1.bn1.bias, layer2.1.bn1.running_mean, layer2.1.bn1.running_var, layer2.1.bn1.num_batches_tracked, layer2.1.conv2.weight, layer2.1.bn2.weight, layer2.1.bn2.bias, layer2.1.bn2.running_mean, layer2.1.bn2.running_var, layer2.1.bn2.num_batches_tracked, layer2.1.conv3.weight, layer2.1.bn3.weight, layer2.1.bn3.bias, layer2.1.bn3.running_mean, layer2.1.bn3.running_var, layer2.1.bn3.num_batches_tracked, layer2.2.conv1.weight, layer2.2.bn1.weight, layer2.2.bn1.bias, layer2.2.bn1.running_mean, layer2.2.bn1.running_var, layer2.2.bn1.num_batches_tracked, layer2.2.conv2.weight, layer2.2.bn2.weight, layer2.2.bn2.bias, layer2.2.bn2.running_mean, layer2.2.bn2.running_var, layer2.2.bn2.num_batches_tracked, layer2.2.conv3.weight, layer2.2.bn3.weight, layer2.2.bn3.bias, layer2.2.bn3.running_mean, layer2.2.bn3.running_var, layer2.2.bn3.num_batches_tracked, layer2.3.conv1.weight, layer2.3.bn1.weight, layer2.3.bn1.bias, layer2.3.bn1.running_mean, layer2.3.bn1.running_var, layer2.3.bn1.num_batches_tracked, layer2.3.conv2.weight, layer2.3.bn2.weight, layer2.3.bn2.bias, layer2.3.bn2.running_mean, layer2.3.bn2.running_var, layer2.3.bn2.num_batches_tracked, layer2.3.conv3.weight, layer2.3.bn3.weight, layer2.3.bn3.bias, layer2.3.bn3.running_mean, layer2.3.bn3.running_var, layer2.3.bn3.num_batches_tracked, layer3.0.conv1.weight, layer3.0.bn1.weight, layer3.0.bn1.bias, layer3.0.bn1.running_mean, layer3.0.bn1.running_var, layer3.0.bn1.num_batches_tracked, layer3.0.conv2.weight, layer3.0.bn2.weight, layer3.0.bn2.bias, layer3.0.bn2.running_mean, layer3.0.bn2.running_var, layer3.0.bn2.num_batches_tracked, layer3.0.conv3.weight, layer3.0.bn3.weight, layer3.0.bn3.bias, layer3.0.bn3.running_mean, layer3.0.bn3.running_var, layer3.0.bn3.num_batches_tracked, layer3.0.downsample.0.weight, layer3.0.downsample.1.weight, layer3.0.downsample.1.bias, layer3.0.downsample.1.running_mean, layer3.0.downsample.1.running_var, layer3.0.downsample.1.num_batches_tracked, layer3.1.conv1.weight, layer3.1.bn1.weight, layer3.1.bn1.bias, layer3.1.bn1.running_mean, layer3.1.bn1.running_var, layer3.1.bn1.num_batches_tracked, layer3.1.conv2.weight, layer3.1.bn2.weight, layer3.1.bn2.bias, layer3.1.bn2.running_mean, layer3.1.bn2.running_var, layer3.1.bn2.num_batches_tracked, layer3.1.conv3.weight, layer3.1.bn3.weight, layer3.1.bn3.bias, layer3.1.bn3.running_mean, layer3.1.bn3.running_var, layer3.1.bn3.num_batches_tracked, layer3.2.conv1.weight, layer3.2.bn1.weight, layer3.2.bn1.bias, layer3.2.bn1.running_mean, layer3.2.bn1.running_var, layer3.2.bn1.num_batches_tracked, layer3.2.conv2.weight, layer3.2.bn2.weight, layer3.2.bn2.bias, layer3.2.bn2.running_mean, layer3.2.bn2.running_var, layer3.2.bn2.num_batches_tracked, layer3.2.conv3.weight, layer3.2.bn3.weight, layer3.2.bn3.bias, layer3.2.bn3.running_mean, layer3.2.bn3.running_var, layer3.2.bn3.num_batches_tracked, layer3.3.conv1.weight, layer3.3.bn1.weight, layer3.3.bn1.bias, layer3.3.bn1.running_mean, layer3.3.bn1.running_var, layer3.3.bn1.num_batches_tracked, layer3.3.conv2.weight, layer3.3.bn2.weight, layer3.3.bn2.bias, layer3.3.bn2.running_mean, layer3.3.bn2.running_var, layer3.3.bn2.num_batches_tracked, layer3.3.conv3.weight, layer3.3.bn3.weight, layer3.3.bn3.bias, layer3.3.bn3.running_mean, layer3.3.bn3.running_var, layer3.3.bn3.num_batches_tracked, layer3.4.conv1.weight, layer3.4.bn1.weight, layer3.4.bn1.bias, layer3.4.bn1.running_mean, layer3.4.bn1.running_var, layer3.4.bn1.num_batches_tracked, layer3.4.conv2.weight, layer3.4.bn2.weight, layer3.4.bn2.bias, layer3.4.bn2.running_mean, layer3.4.bn2.running_var, layer3.4.bn2.num_batches_tracked, layer3.4.conv3.weight, layer3.4.bn3.weight, layer3.4.bn3.bias, layer3.4.bn3.running_mean, layer3.4.bn3.running_var, layer3.4.bn3.num_batches_tracked, layer3.5.conv1.weight, layer3.5.bn1.weight, layer3.5.bn1.bias, layer3.5.bn1.running_mean, layer3.5.bn1.running_var, layer3.5.bn1.num_batches_tracked, layer3.5.conv2.weight, layer3.5.bn2.weight, layer3.5.bn2.bias, layer3.5.bn2.running_mean, layer3.5.bn2.running_var, layer3.5.bn2.num_batches_tracked, layer3.5.conv3.weight, layer3.5.bn3.weight, layer3.5.bn3.bias, layer3.5.bn3.running_mean, layer3.5.bn3.running_var, layer3.5.bn3.num_batches_tracked, layer4.0.conv1.weight, layer4.0.bn1.weight, layer4.0.bn1.bias, layer4.0.bn1.running_mean, layer4.0.bn1.running_var, layer4.0.bn1.num_batches_tracked, layer4.0.conv2.weight, layer4.0.bn2.weight, layer4.0.bn2.bias, layer4.0.bn2.running_mean, layer4.0.bn2.running_var, layer4.0.bn2.num_batches_tracked, layer4.0.conv3.weight, layer4.0.bn3.weight, layer4.0.bn3.bias, layer4.0.bn3.running_mean, layer4.0.bn3.running_var, layer4.0.bn3.num_batches_tracked, layer4.0.downsample.0.weight, layer4.0.downsample.1.weight, layer4.0.downsample.1.bias, layer4.0.downsample.1.running_mean, layer4.0.downsample.1.running_var, layer4.0.downsample.1.num_batches_tracked, layer4.1.conv1.weight, layer4.1.bn1.weight, layer4.1.bn1.bias, layer4.1.bn1.running_mean, layer4.1.bn1.running_var, layer4.1.bn1.num_batches_tracked, layer4.1.conv2.weight, layer4.1.bn2.weight, layer4.1.bn2.bias, layer4.1.bn2.running_mean, layer4.1.bn2.running_var, layer4.1.bn2.num_batches_tracked, layer4.1.conv3.weight, layer4.1.bn3.weight, layer4.1.bn3.bias, layer4.1.bn3.running_mean, layer4.1.bn3.running_var, layer4.1.bn3.num_batches_tracked, layer4.2.conv1.weight, layer4.2.bn1.weight, layer4.2.bn1.bias, layer4.2.bn1.running_mean, layer4.2.bn1.running_var, layer4.2.bn1.num_batches_tracked, layer4.2.conv2.weight, layer4.2.bn2.weight, layer4.2.bn2.bias, layer4.2.bn2.running_mean, layer4.2.bn2.running_var, layer4.2.bn2.num_batches_tracked, layer4.2.conv3.weight, layer4.2.bn3.weight, layer4.2.bn3.bias, layer4.2.bn3.running_mean, layer4.2.bn3.running_var, layer4.2.bn3.num_batches_tracked
+
+missing keys in source state_dict: stem.conv.weight, stem.bn.weight, stem.bn.bias, stem.bn.running_mean, stem.bn.running_var, stage1.0.conv.weight, stage1.0.bn.weight, stage1.0.bn.bias, stage1.0.bn.running_mean, stage1.0.bn.running_var, stage1.1.main_conv.conv.weight, stage1.1.main_conv.bn.weight, stage1.1.main_conv.bn.bias, stage1.1.main_conv.bn.running_mean, stage1.1.main_conv.bn.running_var, stage1.1.final_conv.conv.weight, stage1.1.final_conv.bn.weight, stage1.1.final_conv.bn.bias, stage1.1.final_conv.bn.running_mean, stage1.1.final_conv.bn.running_var, stage1.1.blocks.0.conv1.conv.weight, stage1.1.blocks.0.conv1.bn.weight, stage1.1.blocks.0.conv1.bn.bias, stage1.1.blocks.0.conv1.bn.running_mean, stage1.1.blocks.0.conv1.bn.running_var, stage1.1.blocks.0.conv2.conv.weight, stage1.1.blocks.0.conv2.bn.weight, stage1.1.blocks.0.conv2.bn.bias, stage1.1.blocks.0.conv2.bn.running_mean, stage1.1.blocks.0.conv2.bn.running_var, stage1.1.blocks.1.conv1.conv.weight, stage1.1.blocks.1.conv1.bn.weight, stage1.1.blocks.1.conv1.bn.bias, stage1.1.blocks.1.conv1.bn.running_mean, stage1.1.blocks.1.conv1.bn.running_var, stage1.1.blocks.1.conv2.conv.weight, stage1.1.blocks.1.conv2.bn.weight, stage1.1.blocks.1.conv2.bn.bias, stage1.1.blocks.1.conv2.bn.running_mean, stage1.1.blocks.1.conv2.bn.running_var, stage1.1.blocks.2.conv1.conv.weight, stage1.1.blocks.2.conv1.bn.weight, stage1.1.blocks.2.conv1.bn.bias, stage1.1.blocks.2.conv1.bn.running_mean, stage1.1.blocks.2.conv1.bn.running_var, stage1.1.blocks.2.conv2.conv.weight, stage1.1.blocks.2.conv2.bn.weight, stage1.1.blocks.2.conv2.bn.bias, stage1.1.blocks.2.conv2.bn.running_mean, stage1.1.blocks.2.conv2.bn.running_var, stage2.0.conv.weight, stage2.0.bn.weight, stage2.0.bn.bias, stage2.0.bn.running_mean, stage2.0.bn.running_var, stage2.1.main_conv.conv.weight, stage2.1.main_conv.bn.weight, stage2.1.main_conv.bn.bias, stage2.1.main_conv.bn.running_mean, stage2.1.main_conv.bn.running_var, stage2.1.final_conv.conv.weight, stage2.1.final_conv.bn.weight, stage2.1.final_conv.bn.bias, stage2.1.final_conv.bn.running_mean, stage2.1.final_conv.bn.running_var, stage2.1.blocks.0.conv1.conv.weight, stage2.1.blocks.0.conv1.bn.weight, stage2.1.blocks.0.conv1.bn.bias, stage2.1.blocks.0.conv1.bn.running_mean, stage2.1.blocks.0.conv1.bn.running_var, stage2.1.blocks.0.conv2.conv.weight, stage2.1.blocks.0.conv2.bn.weight, stage2.1.blocks.0.conv2.bn.bias, stage2.1.blocks.0.conv2.bn.running_mean, stage2.1.blocks.0.conv2.bn.running_var, stage2.1.blocks.1.conv1.conv.weight, stage2.1.blocks.1.conv1.bn.weight, stage2.1.blocks.1.conv1.bn.bias, stage2.1.blocks.1.conv1.bn.running_mean, stage2.1.blocks.1.conv1.bn.running_var, stage2.1.blocks.1.conv2.conv.weight, stage2.1.blocks.1.conv2.bn.weight, stage2.1.blocks.1.conv2.bn.bias, stage2.1.blocks.1.conv2.bn.running_mean, stage2.1.blocks.1.conv2.bn.running_var, stage2.1.blocks.2.conv1.conv.weight, stage2.1.blocks.2.conv1.bn.weight, stage2.1.blocks.2.conv1.bn.bias, stage2.1.blocks.2.conv1.bn.running_mean, stage2.1.blocks.2.conv1.bn.running_var, stage2.1.blocks.2.conv2.conv.weight, stage2.1.blocks.2.conv2.bn.weight, stage2.1.blocks.2.conv2.bn.bias, stage2.1.blocks.2.conv2.bn.running_mean, stage2.1.blocks.2.conv2.bn.running_var, stage2.1.blocks.3.conv1.conv.weight, stage2.1.blocks.3.conv1.bn.weight, stage2.1.blocks.3.conv1.bn.bias, stage2.1.blocks.3.conv1.bn.running_mean, stage2.1.blocks.3.conv1.bn.running_var, stage2.1.blocks.3.conv2.conv.weight, stage2.1.blocks.3.conv2.bn.weight, stage2.1.blocks.3.conv2.bn.bias, stage2.1.blocks.3.conv2.bn.running_mean, stage2.1.blocks.3.conv2.bn.running_var, stage2.1.blocks.4.conv1.conv.weight, stage2.1.blocks.4.conv1.bn.weight, stage2.1.blocks.4.conv1.bn.bias, stage2.1.blocks.4.conv1.bn.running_mean, stage2.1.blocks.4.conv1.bn.running_var, stage2.1.blocks.4.conv2.conv.weight, stage2.1.blocks.4.conv2.bn.weight, stage2.1.blocks.4.conv2.bn.bias, stage2.1.blocks.4.conv2.bn.running_mean, stage2.1.blocks.4.conv2.bn.running_var, stage2.1.blocks.5.conv1.conv.weight, stage2.1.blocks.5.conv1.bn.weight, stage2.1.blocks.5.conv1.bn.bias, stage2.1.blocks.5.conv1.bn.running_mean, stage2.1.blocks.5.conv1.bn.running_var, stage2.1.blocks.5.conv2.conv.weight, stage2.1.blocks.5.conv2.bn.weight, stage2.1.blocks.5.conv2.bn.bias, stage2.1.blocks.5.conv2.bn.running_mean, stage2.1.blocks.5.conv2.bn.running_var, stage3.0.conv.weight, stage3.0.bn.weight, stage3.0.bn.bias, stage3.0.bn.running_mean, stage3.0.bn.running_var, stage3.1.main_conv.conv.weight, stage3.1.main_conv.bn.weight, stage3.1.main_conv.bn.bias, stage3.1.main_conv.bn.running_mean, stage3.1.main_conv.bn.running_var, stage3.1.final_conv.conv.weight, stage3.1.final_conv.bn.weight, stage3.1.final_conv.bn.bias, stage3.1.final_conv.bn.running_mean, stage3.1.final_conv.bn.running_var, stage3.1.blocks.0.conv1.conv.weight, stage3.1.blocks.0.conv1.bn.weight, stage3.1.blocks.0.conv1.bn.bias, stage3.1.blocks.0.conv1.bn.running_mean, stage3.1.blocks.0.conv1.bn.running_var, stage3.1.blocks.0.conv2.conv.weight, stage3.1.blocks.0.conv2.bn.weight, stage3.1.blocks.0.conv2.bn.bias, stage3.1.blocks.0.conv2.bn.running_mean, stage3.1.blocks.0.conv2.bn.running_var, stage3.1.blocks.1.conv1.conv.weight, stage3.1.blocks.1.conv1.bn.weight, stage3.1.blocks.1.conv1.bn.bias, stage3.1.blocks.1.conv1.bn.running_mean, stage3.1.blocks.1.conv1.bn.running_var, stage3.1.blocks.1.conv2.conv.weight, stage3.1.blocks.1.conv2.bn.weight, stage3.1.blocks.1.conv2.bn.bias, stage3.1.blocks.1.conv2.bn.running_mean, stage3.1.blocks.1.conv2.bn.running_var, stage3.1.blocks.2.conv1.conv.weight, stage3.1.blocks.2.conv1.bn.weight, stage3.1.blocks.2.conv1.bn.bias, stage3.1.blocks.2.conv1.bn.running_mean, stage3.1.blocks.2.conv1.bn.running_var, stage3.1.blocks.2.conv2.conv.weight, stage3.1.blocks.2.conv2.bn.weight, stage3.1.blocks.2.conv2.bn.bias, stage3.1.blocks.2.conv2.bn.running_mean, stage3.1.blocks.2.conv2.bn.running_var, stage3.1.blocks.3.conv1.conv.weight, stage3.1.blocks.3.conv1.bn.weight, stage3.1.blocks.3.conv1.bn.bias, stage3.1.blocks.3.conv1.bn.running_mean, stage3.1.blocks.3.conv1.bn.running_var, stage3.1.blocks.3.conv2.conv.weight, stage3.1.blocks.3.conv2.bn.weight, stage3.1.blocks.3.conv2.bn.bias, stage3.1.blocks.3.conv2.bn.running_mean, stage3.1.blocks.3.conv2.bn.running_var, stage3.1.blocks.4.conv1.conv.weight, stage3.1.blocks.4.conv1.bn.weight, stage3.1.blocks.4.conv1.bn.bias, stage3.1.blocks.4.conv1.bn.running_mean, stage3.1.blocks.4.conv1.bn.running_var, stage3.1.blocks.4.conv2.conv.weight, stage3.1.blocks.4.conv2.bn.weight, stage3.1.blocks.4.conv2.bn.bias, stage3.1.blocks.4.conv2.bn.running_mean, stage3.1.blocks.4.conv2.bn.running_var, stage3.1.blocks.5.conv1.conv.weight, stage3.1.blocks.5.conv1.bn.weight, stage3.1.blocks.5.conv1.bn.bias, stage3.1.blocks.5.conv1.bn.running_mean, stage3.1.blocks.5.conv1.bn.running_var, stage3.1.blocks.5.conv2.conv.weight, stage3.1.blocks.5.conv2.bn.weight, stage3.1.blocks.5.conv2.bn.bias, stage3.1.blocks.5.conv2.bn.running_mean, stage3.1.blocks.5.conv2.bn.running_var, stage4.0.conv.weight, stage4.0.bn.weight, stage4.0.bn.bias, stage4.0.bn.running_mean, stage4.0.bn.running_var, stage4.1.main_conv.conv.weight, stage4.1.main_conv.bn.weight, stage4.1.main_conv.bn.bias, stage4.1.main_conv.bn.running_mean, stage4.1.main_conv.bn.running_var, stage4.1.final_conv.conv.weight, stage4.1.final_conv.bn.weight, stage4.1.final_conv.bn.bias, stage4.1.final_conv.bn.running_mean, stage4.1.final_conv.bn.running_var, stage4.1.blocks.0.conv1.conv.weight, stage4.1.blocks.0.conv1.bn.weight, stage4.1.blocks.0.conv1.bn.bias, stage4.1.blocks.0.conv1.bn.running_mean, stage4.1.blocks.0.conv1.bn.running_var, stage4.1.blocks.0.conv2.conv.weight, stage4.1.blocks.0.conv2.bn.weight, stage4.1.blocks.0.conv2.bn.bias, stage4.1.blocks.0.conv2.bn.running_mean, stage4.1.blocks.0.conv2.bn.running_var, stage4.1.blocks.1.conv1.conv.weight, stage4.1.blocks.1.conv1.bn.weight, stage4.1.blocks.1.conv1.bn.bias, stage4.1.blocks.1.conv1.bn.running_mean, stage4.1.blocks.1.conv1.bn.running_var, stage4.1.blocks.1.conv2.conv.weight, stage4.1.blocks.1.conv2.bn.weight, stage4.1.blocks.1.conv2.bn.bias, stage4.1.blocks.1.conv2.bn.running_mean, stage4.1.blocks.1.conv2.bn.running_var, stage4.1.blocks.2.conv1.conv.weight, stage4.1.blocks.2.conv1.bn.weight, stage4.1.blocks.2.conv1.bn.bias, stage4.1.blocks.2.conv1.bn.running_mean, stage4.1.blocks.2.conv1.bn.running_var, stage4.1.blocks.2.conv2.conv.weight, stage4.1.blocks.2.conv2.bn.weight, stage4.1.blocks.2.conv2.bn.bias, stage4.1.blocks.2.conv2.bn.running_mean, stage4.1.blocks.2.conv2.bn.running_var, stage4.2.conv1.conv.weight, stage4.2.conv1.bn.weight, stage4.2.conv1.bn.bias, stage4.2.conv1.bn.running_mean, stage4.2.conv1.bn.running_var, stage4.2.conv2.conv.weight, stage4.2.conv2.bn.weight, stage4.2.conv2.bn.bias, stage4.2.conv2.bn.running_mean, stage4.2.conv2.bn.running_var
+
+Name of parameter - Initialization information
+
+backbone.stem.conv.weight - torch.Size([64, 3, 3, 3]): 
+Initialized by user-defined `init_weights` in ConvModule  
+
+backbone.stem.bn.weight - torch.Size([64]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stem.bn.bias - torch.Size([64]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage1.0.conv.weight - torch.Size([128, 64, 3, 3]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage1.0.bn.weight - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage1.0.bn.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage1.1.main_conv.conv.weight - torch.Size([128, 128, 1, 1]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage1.1.main_conv.bn.weight - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage1.1.main_conv.bn.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage1.1.final_conv.conv.weight - torch.Size([128, 320, 1, 1]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage1.1.final_conv.bn.weight - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage1.1.final_conv.bn.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage1.1.blocks.0.conv1.conv.weight - torch.Size([64, 64, 3, 3]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage1.1.blocks.0.conv1.bn.weight - torch.Size([64]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage1.1.blocks.0.conv1.bn.bias - torch.Size([64]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage1.1.blocks.0.conv2.conv.weight - torch.Size([64, 64, 3, 3]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage1.1.blocks.0.conv2.bn.weight - torch.Size([64]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage1.1.blocks.0.conv2.bn.bias - torch.Size([64]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage1.1.blocks.1.conv1.conv.weight - torch.Size([64, 64, 3, 3]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage1.1.blocks.1.conv1.bn.weight - torch.Size([64]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage1.1.blocks.1.conv1.bn.bias - torch.Size([64]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage1.1.blocks.1.conv2.conv.weight - torch.Size([64, 64, 3, 3]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage1.1.blocks.1.conv2.bn.weight - torch.Size([64]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage1.1.blocks.1.conv2.bn.bias - torch.Size([64]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage1.1.blocks.2.conv1.conv.weight - torch.Size([64, 64, 3, 3]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage1.1.blocks.2.conv1.bn.weight - torch.Size([64]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage1.1.blocks.2.conv1.bn.bias - torch.Size([64]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage1.1.blocks.2.conv2.conv.weight - torch.Size([64, 64, 3, 3]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage1.1.blocks.2.conv2.bn.weight - torch.Size([64]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage1.1.blocks.2.conv2.bn.bias - torch.Size([64]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.0.conv.weight - torch.Size([256, 128, 3, 3]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.0.bn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.0.bn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.1.main_conv.conv.weight - torch.Size([256, 256, 1, 1]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.1.main_conv.bn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.1.main_conv.bn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.1.final_conv.conv.weight - torch.Size([256, 1024, 1, 1]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.1.final_conv.bn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.1.final_conv.bn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.1.blocks.0.conv1.conv.weight - torch.Size([128, 128, 3, 3]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.1.blocks.0.conv1.bn.weight - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.1.blocks.0.conv1.bn.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.1.blocks.0.conv2.conv.weight - torch.Size([128, 128, 3, 3]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.1.blocks.0.conv2.bn.weight - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.1.blocks.0.conv2.bn.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.1.blocks.1.conv1.conv.weight - torch.Size([128, 128, 3, 3]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.1.blocks.1.conv1.bn.weight - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.1.blocks.1.conv1.bn.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.1.blocks.1.conv2.conv.weight - torch.Size([128, 128, 3, 3]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.1.blocks.1.conv2.bn.weight - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.1.blocks.1.conv2.bn.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.1.blocks.2.conv1.conv.weight - torch.Size([128, 128, 3, 3]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.1.blocks.2.conv1.bn.weight - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.1.blocks.2.conv1.bn.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.1.blocks.2.conv2.conv.weight - torch.Size([128, 128, 3, 3]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.1.blocks.2.conv2.bn.weight - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.1.blocks.2.conv2.bn.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.1.blocks.3.conv1.conv.weight - torch.Size([128, 128, 3, 3]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.1.blocks.3.conv1.bn.weight - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.1.blocks.3.conv1.bn.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.1.blocks.3.conv2.conv.weight - torch.Size([128, 128, 3, 3]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.1.blocks.3.conv2.bn.weight - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.1.blocks.3.conv2.bn.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.1.blocks.4.conv1.conv.weight - torch.Size([128, 128, 3, 3]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.1.blocks.4.conv1.bn.weight - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.1.blocks.4.conv1.bn.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.1.blocks.4.conv2.conv.weight - torch.Size([128, 128, 3, 3]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.1.blocks.4.conv2.bn.weight - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.1.blocks.4.conv2.bn.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.1.blocks.5.conv1.conv.weight - torch.Size([128, 128, 3, 3]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.1.blocks.5.conv1.bn.weight - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.1.blocks.5.conv1.bn.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.1.blocks.5.conv2.conv.weight - torch.Size([128, 128, 3, 3]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.1.blocks.5.conv2.bn.weight - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage2.1.blocks.5.conv2.bn.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.0.conv.weight - torch.Size([512, 256, 3, 3]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.0.bn.weight - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.0.bn.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.1.main_conv.conv.weight - torch.Size([512, 512, 1, 1]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.1.main_conv.bn.weight - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.1.main_conv.bn.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.1.final_conv.conv.weight - torch.Size([512, 2048, 1, 1]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.1.final_conv.bn.weight - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.1.final_conv.bn.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.1.blocks.0.conv1.conv.weight - torch.Size([256, 256, 3, 3]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.1.blocks.0.conv1.bn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.1.blocks.0.conv1.bn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.1.blocks.0.conv2.conv.weight - torch.Size([256, 256, 3, 3]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.1.blocks.0.conv2.bn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.1.blocks.0.conv2.bn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.1.blocks.1.conv1.conv.weight - torch.Size([256, 256, 3, 3]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.1.blocks.1.conv1.bn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.1.blocks.1.conv1.bn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.1.blocks.1.conv2.conv.weight - torch.Size([256, 256, 3, 3]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.1.blocks.1.conv2.bn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.1.blocks.1.conv2.bn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.1.blocks.2.conv1.conv.weight - torch.Size([256, 256, 3, 3]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.1.blocks.2.conv1.bn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.1.blocks.2.conv1.bn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.1.blocks.2.conv2.conv.weight - torch.Size([256, 256, 3, 3]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.1.blocks.2.conv2.bn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.1.blocks.2.conv2.bn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.1.blocks.3.conv1.conv.weight - torch.Size([256, 256, 3, 3]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.1.blocks.3.conv1.bn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.1.blocks.3.conv1.bn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.1.blocks.3.conv2.conv.weight - torch.Size([256, 256, 3, 3]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.1.blocks.3.conv2.bn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.1.blocks.3.conv2.bn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.1.blocks.4.conv1.conv.weight - torch.Size([256, 256, 3, 3]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.1.blocks.4.conv1.bn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.1.blocks.4.conv1.bn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.1.blocks.4.conv2.conv.weight - torch.Size([256, 256, 3, 3]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.1.blocks.4.conv2.bn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.1.blocks.4.conv2.bn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.1.blocks.5.conv1.conv.weight - torch.Size([256, 256, 3, 3]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.1.blocks.5.conv1.bn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.1.blocks.5.conv1.bn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.1.blocks.5.conv2.conv.weight - torch.Size([256, 256, 3, 3]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.1.blocks.5.conv2.bn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage3.1.blocks.5.conv2.bn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage4.0.conv.weight - torch.Size([1024, 512, 3, 3]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage4.0.bn.weight - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage4.0.bn.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage4.1.main_conv.conv.weight - torch.Size([1024, 1024, 1, 1]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage4.1.main_conv.bn.weight - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage4.1.main_conv.bn.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage4.1.final_conv.conv.weight - torch.Size([1024, 2560, 1, 1]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage4.1.final_conv.bn.weight - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage4.1.final_conv.bn.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage4.1.blocks.0.conv1.conv.weight - torch.Size([512, 512, 3, 3]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage4.1.blocks.0.conv1.bn.weight - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage4.1.blocks.0.conv1.bn.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage4.1.blocks.0.conv2.conv.weight - torch.Size([512, 512, 3, 3]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage4.1.blocks.0.conv2.bn.weight - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage4.1.blocks.0.conv2.bn.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage4.1.blocks.1.conv1.conv.weight - torch.Size([512, 512, 3, 3]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage4.1.blocks.1.conv1.bn.weight - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage4.1.blocks.1.conv1.bn.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage4.1.blocks.1.conv2.conv.weight - torch.Size([512, 512, 3, 3]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage4.1.blocks.1.conv2.bn.weight - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage4.1.blocks.1.conv2.bn.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage4.1.blocks.2.conv1.conv.weight - torch.Size([512, 512, 3, 3]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage4.1.blocks.2.conv1.bn.weight - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage4.1.blocks.2.conv1.bn.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage4.1.blocks.2.conv2.conv.weight - torch.Size([512, 512, 3, 3]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage4.1.blocks.2.conv2.bn.weight - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage4.1.blocks.2.conv2.bn.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage4.2.conv1.conv.weight - torch.Size([512, 1024, 1, 1]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage4.2.conv1.bn.weight - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage4.2.conv1.bn.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage4.2.conv2.conv.weight - torch.Size([1024, 2048, 1, 1]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage4.2.conv2.bn.weight - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+backbone.stage4.2.conv2.bn.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.top_down_layers.0.main_conv.conv.weight - torch.Size([512, 1536, 1, 1]): 
+Initialized by user-defined `init_weights` in YOLOv8PAFPN  
+
+neck.top_down_layers.0.main_conv.bn.weight - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.top_down_layers.0.main_conv.bn.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.top_down_layers.0.final_conv.conv.weight - torch.Size([512, 1280, 1, 1]): 
+Initialized by user-defined `init_weights` in YOLOv8PAFPN  
+
+neck.top_down_layers.0.final_conv.bn.weight - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.top_down_layers.0.final_conv.bn.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.top_down_layers.0.blocks.0.conv1.conv.weight - torch.Size([256, 256, 3, 3]): 
+Initialized by user-defined `init_weights` in YOLOv8PAFPN  
+
+neck.top_down_layers.0.blocks.0.conv1.bn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.top_down_layers.0.blocks.0.conv1.bn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.top_down_layers.0.blocks.0.conv2.conv.weight - torch.Size([256, 256, 3, 3]): 
+Initialized by user-defined `init_weights` in YOLOv8PAFPN  
+
+neck.top_down_layers.0.blocks.0.conv2.bn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.top_down_layers.0.blocks.0.conv2.bn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.top_down_layers.0.blocks.1.conv1.conv.weight - torch.Size([256, 256, 3, 3]): 
+Initialized by user-defined `init_weights` in YOLOv8PAFPN  
+
+neck.top_down_layers.0.blocks.1.conv1.bn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.top_down_layers.0.blocks.1.conv1.bn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.top_down_layers.0.blocks.1.conv2.conv.weight - torch.Size([256, 256, 3, 3]): 
+Initialized by user-defined `init_weights` in YOLOv8PAFPN  
+
+neck.top_down_layers.0.blocks.1.conv2.bn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.top_down_layers.0.blocks.1.conv2.bn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.top_down_layers.0.blocks.2.conv1.conv.weight - torch.Size([256, 256, 3, 3]): 
+Initialized by user-defined `init_weights` in YOLOv8PAFPN  
+
+neck.top_down_layers.0.blocks.2.conv1.bn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.top_down_layers.0.blocks.2.conv1.bn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.top_down_layers.0.blocks.2.conv2.conv.weight - torch.Size([256, 256, 3, 3]): 
+Initialized by user-defined `init_weights` in YOLOv8PAFPN  
+
+neck.top_down_layers.0.blocks.2.conv2.bn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.top_down_layers.0.blocks.2.conv2.bn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.top_down_layers.1.main_conv.conv.weight - torch.Size([256, 768, 1, 1]): 
+Initialized by user-defined `init_weights` in YOLOv8PAFPN  
+
+neck.top_down_layers.1.main_conv.bn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.top_down_layers.1.main_conv.bn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.top_down_layers.1.final_conv.conv.weight - torch.Size([256, 640, 1, 1]): 
+Initialized by user-defined `init_weights` in YOLOv8PAFPN  
+
+neck.top_down_layers.1.final_conv.bn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.top_down_layers.1.final_conv.bn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.top_down_layers.1.blocks.0.conv1.conv.weight - torch.Size([128, 128, 3, 3]): 
+Initialized by user-defined `init_weights` in YOLOv8PAFPN  
+
+neck.top_down_layers.1.blocks.0.conv1.bn.weight - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.top_down_layers.1.blocks.0.conv1.bn.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.top_down_layers.1.blocks.0.conv2.conv.weight - torch.Size([128, 128, 3, 3]): 
+Initialized by user-defined `init_weights` in YOLOv8PAFPN  
+
+neck.top_down_layers.1.blocks.0.conv2.bn.weight - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.top_down_layers.1.blocks.0.conv2.bn.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.top_down_layers.1.blocks.1.conv1.conv.weight - torch.Size([128, 128, 3, 3]): 
+Initialized by user-defined `init_weights` in YOLOv8PAFPN  
+
+neck.top_down_layers.1.blocks.1.conv1.bn.weight - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.top_down_layers.1.blocks.1.conv1.bn.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.top_down_layers.1.blocks.1.conv2.conv.weight - torch.Size([128, 128, 3, 3]): 
+Initialized by user-defined `init_weights` in YOLOv8PAFPN  
+
+neck.top_down_layers.1.blocks.1.conv2.bn.weight - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.top_down_layers.1.blocks.1.conv2.bn.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.top_down_layers.1.blocks.2.conv1.conv.weight - torch.Size([128, 128, 3, 3]): 
+Initialized by user-defined `init_weights` in YOLOv8PAFPN  
+
+neck.top_down_layers.1.blocks.2.conv1.bn.weight - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.top_down_layers.1.blocks.2.conv1.bn.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.top_down_layers.1.blocks.2.conv2.conv.weight - torch.Size([128, 128, 3, 3]): 
+Initialized by user-defined `init_weights` in YOLOv8PAFPN  
+
+neck.top_down_layers.1.blocks.2.conv2.bn.weight - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.top_down_layers.1.blocks.2.conv2.bn.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.downsample_layers.0.conv.weight - torch.Size([256, 256, 3, 3]): 
+Initialized by user-defined `init_weights` in YOLOv8PAFPN  
+
+neck.downsample_layers.0.bn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.downsample_layers.0.bn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.downsample_layers.1.conv.weight - torch.Size([512, 512, 3, 3]): 
+Initialized by user-defined `init_weights` in YOLOv8PAFPN  
+
+neck.downsample_layers.1.bn.weight - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.downsample_layers.1.bn.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.bottom_up_layers.0.main_conv.conv.weight - torch.Size([512, 768, 1, 1]): 
+Initialized by user-defined `init_weights` in YOLOv8PAFPN  
+
+neck.bottom_up_layers.0.main_conv.bn.weight - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.bottom_up_layers.0.main_conv.bn.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.bottom_up_layers.0.final_conv.conv.weight - torch.Size([512, 1280, 1, 1]): 
+Initialized by user-defined `init_weights` in YOLOv8PAFPN  
+
+neck.bottom_up_layers.0.final_conv.bn.weight - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.bottom_up_layers.0.final_conv.bn.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.bottom_up_layers.0.blocks.0.conv1.conv.weight - torch.Size([256, 256, 3, 3]): 
+Initialized by user-defined `init_weights` in YOLOv8PAFPN  
+
+neck.bottom_up_layers.0.blocks.0.conv1.bn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.bottom_up_layers.0.blocks.0.conv1.bn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.bottom_up_layers.0.blocks.0.conv2.conv.weight - torch.Size([256, 256, 3, 3]): 
+Initialized by user-defined `init_weights` in YOLOv8PAFPN  
+
+neck.bottom_up_layers.0.blocks.0.conv2.bn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.bottom_up_layers.0.blocks.0.conv2.bn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.bottom_up_layers.0.blocks.1.conv1.conv.weight - torch.Size([256, 256, 3, 3]): 
+Initialized by user-defined `init_weights` in YOLOv8PAFPN  
+
+neck.bottom_up_layers.0.blocks.1.conv1.bn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.bottom_up_layers.0.blocks.1.conv1.bn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.bottom_up_layers.0.blocks.1.conv2.conv.weight - torch.Size([256, 256, 3, 3]): 
+Initialized by user-defined `init_weights` in YOLOv8PAFPN  
+
+neck.bottom_up_layers.0.blocks.1.conv2.bn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.bottom_up_layers.0.blocks.1.conv2.bn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.bottom_up_layers.0.blocks.2.conv1.conv.weight - torch.Size([256, 256, 3, 3]): 
+Initialized by user-defined `init_weights` in YOLOv8PAFPN  
+
+neck.bottom_up_layers.0.blocks.2.conv1.bn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.bottom_up_layers.0.blocks.2.conv1.bn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.bottom_up_layers.0.blocks.2.conv2.conv.weight - torch.Size([256, 256, 3, 3]): 
+Initialized by user-defined `init_weights` in YOLOv8PAFPN  
+
+neck.bottom_up_layers.0.blocks.2.conv2.bn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.bottom_up_layers.0.blocks.2.conv2.bn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.bottom_up_layers.1.main_conv.conv.weight - torch.Size([1024, 1536, 1, 1]): 
+Initialized by user-defined `init_weights` in YOLOv8PAFPN  
+
+neck.bottom_up_layers.1.main_conv.bn.weight - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.bottom_up_layers.1.main_conv.bn.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.bottom_up_layers.1.final_conv.conv.weight - torch.Size([1024, 2560, 1, 1]): 
+Initialized by user-defined `init_weights` in YOLOv8PAFPN  
+
+neck.bottom_up_layers.1.final_conv.bn.weight - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.bottom_up_layers.1.final_conv.bn.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.bottom_up_layers.1.blocks.0.conv1.conv.weight - torch.Size([512, 512, 3, 3]): 
+Initialized by user-defined `init_weights` in YOLOv8PAFPN  
+
+neck.bottom_up_layers.1.blocks.0.conv1.bn.weight - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.bottom_up_layers.1.blocks.0.conv1.bn.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.bottom_up_layers.1.blocks.0.conv2.conv.weight - torch.Size([512, 512, 3, 3]): 
+Initialized by user-defined `init_weights` in YOLOv8PAFPN  
+
+neck.bottom_up_layers.1.blocks.0.conv2.bn.weight - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.bottom_up_layers.1.blocks.0.conv2.bn.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.bottom_up_layers.1.blocks.1.conv1.conv.weight - torch.Size([512, 512, 3, 3]): 
+Initialized by user-defined `init_weights` in YOLOv8PAFPN  
+
+neck.bottom_up_layers.1.blocks.1.conv1.bn.weight - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.bottom_up_layers.1.blocks.1.conv1.bn.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.bottom_up_layers.1.blocks.1.conv2.conv.weight - torch.Size([512, 512, 3, 3]): 
+Initialized by user-defined `init_weights` in YOLOv8PAFPN  
+
+neck.bottom_up_layers.1.blocks.1.conv2.bn.weight - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.bottom_up_layers.1.blocks.1.conv2.bn.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.bottom_up_layers.1.blocks.2.conv1.conv.weight - torch.Size([512, 512, 3, 3]): 
+Initialized by user-defined `init_weights` in YOLOv8PAFPN  
+
+neck.bottom_up_layers.1.blocks.2.conv1.bn.weight - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.bottom_up_layers.1.blocks.2.conv1.bn.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.bottom_up_layers.1.blocks.2.conv2.conv.weight - torch.Size([512, 512, 3, 3]): 
+Initialized by user-defined `init_weights` in YOLOv8PAFPN  
+
+neck.bottom_up_layers.1.blocks.2.conv2.bn.weight - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+neck.bottom_up_layers.1.blocks.2.conv2.bn.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+bbox_head.head_module.cls_convs.0.0.conv.weight - torch.Size([256, 256, 3, 3]): 
+Initialized by user-defined `init_weights` in RTMDetRotatedSepBNHeadModule  
+
+bbox_head.head_module.cls_convs.0.0.bn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+bbox_head.head_module.cls_convs.0.0.bn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+bbox_head.head_module.cls_convs.0.1.conv.weight - torch.Size([256, 256, 3, 3]): 
+Initialized by user-defined `init_weights` in RTMDetRotatedSepBNHeadModule  
+
+bbox_head.head_module.cls_convs.0.1.bn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+bbox_head.head_module.cls_convs.0.1.bn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+bbox_head.head_module.cls_convs.1.0.bn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+bbox_head.head_module.cls_convs.1.0.bn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+bbox_head.head_module.cls_convs.1.1.bn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+bbox_head.head_module.cls_convs.1.1.bn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+bbox_head.head_module.cls_convs.2.0.bn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+bbox_head.head_module.cls_convs.2.0.bn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+bbox_head.head_module.cls_convs.2.1.bn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+bbox_head.head_module.cls_convs.2.1.bn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+bbox_head.head_module.reg_convs.0.0.conv.weight - torch.Size([256, 256, 3, 3]): 
+Initialized by user-defined `init_weights` in RTMDetRotatedSepBNHeadModule  
+
+bbox_head.head_module.reg_convs.0.0.bn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+bbox_head.head_module.reg_convs.0.0.bn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+bbox_head.head_module.reg_convs.0.1.conv.weight - torch.Size([256, 256, 3, 3]): 
+Initialized by user-defined `init_weights` in RTMDetRotatedSepBNHeadModule  
+
+bbox_head.head_module.reg_convs.0.1.bn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+bbox_head.head_module.reg_convs.0.1.bn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+bbox_head.head_module.reg_convs.1.0.bn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+bbox_head.head_module.reg_convs.1.0.bn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+bbox_head.head_module.reg_convs.1.1.bn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+bbox_head.head_module.reg_convs.1.1.bn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+bbox_head.head_module.reg_convs.2.0.bn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+bbox_head.head_module.reg_convs.2.0.bn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+bbox_head.head_module.reg_convs.2.1.bn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+bbox_head.head_module.reg_convs.2.1.bn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of YOLODetector  
+
+bbox_head.head_module.rtm_cls.0.weight - torch.Size([15, 256, 1, 1]): 
+Initialized by user-defined `init_weights` in RTMDetRotatedSepBNHeadModule  
+
+bbox_head.head_module.rtm_cls.0.bias - torch.Size([15]): 
+Initialized by user-defined `init_weights` in RTMDetRotatedSepBNHeadModule  
+
+bbox_head.head_module.rtm_cls.1.weight - torch.Size([15, 256, 1, 1]): 
+Initialized by user-defined `init_weights` in RTMDetRotatedSepBNHeadModule  
+
+bbox_head.head_module.rtm_cls.1.bias - torch.Size([15]): 
+Initialized by user-defined `init_weights` in RTMDetRotatedSepBNHeadModule  
+
+bbox_head.head_module.rtm_cls.2.weight - torch.Size([15, 256, 1, 1]): 
+Initialized by user-defined `init_weights` in RTMDetRotatedSepBNHeadModule  
+
+bbox_head.head_module.rtm_cls.2.bias - torch.Size([15]): 
+Initialized by user-defined `init_weights` in RTMDetRotatedSepBNHeadModule  
+
+bbox_head.head_module.rtm_reg.0.weight - torch.Size([4, 256, 1, 1]): 
+Initialized by user-defined `init_weights` in RTMDetRotatedSepBNHeadModule  
+
+bbox_head.head_module.rtm_reg.0.bias - torch.Size([4]): 
+Initialized by user-defined `init_weights` in RTMDetRotatedSepBNHeadModule  
+
+bbox_head.head_module.rtm_reg.1.weight - torch.Size([4, 256, 1, 1]): 
+Initialized by user-defined `init_weights` in RTMDetRotatedSepBNHeadModule  
+
+bbox_head.head_module.rtm_reg.1.bias - torch.Size([4]): 
+Initialized by user-defined `init_weights` in RTMDetRotatedSepBNHeadModule  
+
+bbox_head.head_module.rtm_reg.2.weight - torch.Size([4, 256, 1, 1]): 
+Initialized by user-defined `init_weights` in RTMDetRotatedSepBNHeadModule  
+
+bbox_head.head_module.rtm_reg.2.bias - torch.Size([4]): 
+Initialized by user-defined `init_weights` in RTMDetRotatedSepBNHeadModule  
+
+bbox_head.head_module.rtm_ang.0.weight - torch.Size([1, 256, 1, 1]): 
+Initialized by user-defined `init_weights` in RTMDetRotatedSepBNHeadModule  
+
+bbox_head.head_module.rtm_ang.0.bias - torch.Size([1]): 
+Initialized by user-defined `init_weights` in RTMDetRotatedSepBNHeadModule  
+
+bbox_head.head_module.rtm_ang.1.weight - torch.Size([1, 256, 1, 1]): 
+Initialized by user-defined `init_weights` in RTMDetRotatedSepBNHeadModule  
+
+bbox_head.head_module.rtm_ang.1.bias - torch.Size([1]): 
+Initialized by user-defined `init_weights` in RTMDetRotatedSepBNHeadModule  
+
+bbox_head.head_module.rtm_ang.2.weight - torch.Size([1, 256, 1, 1]): 
+Initialized by user-defined `init_weights` in RTMDetRotatedSepBNHeadModule  
+
+bbox_head.head_module.rtm_ang.2.bias - torch.Size([1]): 
+Initialized by user-defined `init_weights` in RTMDetRotatedSepBNHeadModule  
+2026/03/27 11:20:09 - mmengine - WARNING - "FileClient" will be deprecated in future. Please use io functions in https://mmengine.readthedocs.io/en/latest/api/fileio.html#file-io
+2026/03/27 11:20:09 - mmengine - WARNING - "HardDiskBackend" is the alias of "LocalBackend" and the former will be deprecated in future.
+2026/03/27 11:20:09 - mmengine - INFO - Checkpoints will be saved to D:\mmYOLOv10\work_dirs\rtmdet-r_l_syncbn_fast_2xb4-36e_dota.

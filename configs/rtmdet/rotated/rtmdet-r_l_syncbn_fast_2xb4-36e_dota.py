@@ -1,16 +1,19 @@
 _base_ = '../../_base_/default_runtime.py'
+custom_imports = dict(
+    imports=['mmpretrain.models.backbones'],allow_failed_imports=False)
 
-checkpoint = 'https://download.openmmlab.com/mmdetection/v3.0/rtmdet/cspnext_rsb_pretrain/cspnext-l_8xb256-rsb-a1-600e_in1k-6a760974.pth'  # noqa
+# checkpoint = 'https://download.openmmlab.com/mmdetection/v3.0/rtmdet/cspnext_rsb_pretrain/cspnext-l_8xb256-rsb-a1-600e_in1k-6a760974.pth'  # noqa
+checkpoint='https://download.openmmlab.com/mmclassification/v0/resnet/resnet50_8xb32_in1k_20210831-ea4938fc.pth'
 
 # ========================Frequently modified parameters======================
 # -----data related-----
 data_root = 'data/split_ss_dota/'
 # Path of train annotation folder
-train_ann_file = 'trainval/annfiles/'
-train_data_prefix = 'trainval/images/'  # Prefix of train image path
+train_ann_file = 'train/annfiles/'
+train_data_prefix = 'train/images/'  # Prefix of train image path
 # Path of val annotation folder
-val_ann_file = 'trainval/annfiles/'
-val_data_prefix = 'trainval/images/'  # Prefix of val image path
+val_ann_file = 'val/annfiles/'
+val_data_prefix = 'val/images/'  # Prefix of val image path
 # Path of test images folder
 test_data_prefix = 'test/images/'
 
@@ -19,16 +22,16 @@ submission_dir = './work_dirs/{{fileBasenameNoExtension}}/submission'
 
 num_classes = 15  # Number of classes for classification
 # Batch size of a single GPU during training
-train_batch_size_per_gpu = 4
+train_batch_size_per_gpu = 2
 # Worker to pre-fetch data for each single GPU during training
-train_num_workers = 8
+train_num_workers = 0
 # persistent_workers must be False if num_workers is 0.
-persistent_workers = True
+persistent_workers = False
 
 # -----train val related-----
 # Base learning rate for optim_wrapper. Corresponding to 1xb8=8 bs
 base_lr = 0.00025  # 0.004 / 16
-max_epochs = 36  # Maximum training epochs
+max_epochs = 30  # Maximum training epochs
 
 model_test_cfg = dict(
     # The config of multi-label for multi-class prediction.
@@ -39,14 +42,14 @@ model_test_cfg = dict(
     # different setting lead to different AP.
     decode_with_angle=True,
     # The number of boxes before NMS
-    nms_pre=30000,
+    nms_pre=5000,
     score_thr=0.05,  # Threshold to filter out boxes.
     nms=dict(type='nms_rotated', iou_threshold=0.1),  # NMS type and threshold
-    max_per_img=2000)  # Max number of detections of each image
+    max_per_img=500)  # Max number of detections of each image
 
 # ========================Possible modified parameters========================
 # -----data related-----
-img_scale = (1024, 1024)  # width, height
+img_scale = (320,320)  # width, height
 # ratio for random rotate
 random_rotate_ratio = 0.5
 # label ids for rect objs
@@ -54,9 +57,9 @@ rotate_rect_obj_labels = [9, 11]
 # Dataset type, this will be used to define the dataset
 dataset_type = 'YOLOv5DOTADataset'
 # Batch size of a single GPU during validation
-val_batch_size_per_gpu = 8
+val_batch_size_per_gpu = 2
 # Worker to pre-fetch data for each single GPU during validation
-val_num_workers = 8
+val_num_workers = 0
 
 # Config of batch shapes. Only on val. Not use in RTMDet-R
 batch_shapes_cfg = None
@@ -80,14 +83,14 @@ loss_cls_weight = 1.0
 loss_bbox_weight = 2.0
 qfl_beta = 2.0  # beta of QualityFocalLoss
 weight_decay = 0.05
-
+last_stage_out_channels = 1024  # Output channels of the last stage of backbone, used in YOLOv8CSPDarknet
 # Save model checkpoint and validation intervals
 save_checkpoint_intervals = 1
 # The maximum checkpoints to keep.
-max_keep_ckpts = 3
+max_keep_ckpts = 2
 # single-scale training is recommended to
 # be turned on, which can speed up training.
-env_cfg = dict(cudnn_benchmark=True)
+env_cfg = dict(cudnn_benchmark=False)
 
 # ===============================Unmodified in most cases====================
 model = dict(
@@ -98,26 +101,52 @@ model = dict(
         std=[57.375, 57.12, 58.395],
         bgr_to_rgb=False),
     backbone=dict(
-        type='CSPNeXt',
+        # type='CSPNeXt',
+        # arch='P5',
+        # expand_ratio=0.5,
+        # deepen_factor=deepen_factor,
+        # widen_factor=widen_factor,
+        # channel_attention=True,
+        # norm_cfg=norm_cfg,
+        # act_cfg=dict(type='SiLU', inplace=True),
+        # init_cfg=dict( type='Pretrained', prefix='backbone.', checkpoint=checkpoint)
+
+        # type='mmpretrain.MobileOne',
+        # arch='s0',
+        # out_indices=(0,1,2),  # 输出第2/3/4层特征（对应RTMDet-R的3个尺度）
+        # norm_cfg=norm_cfg, 
+        # se_cfg=dict(ratio=16),
+        # act_cfg=dict(type='ReLU', inplace=True),
+        # init_cfg=dict( type='Pretrained', prefix='backbone.', checkpoint=checkpoint)
+        type='YOLOv8CSPDarknet',
         arch='P5',
-        expand_ratio=0.5,
+        last_stage_out_channels=last_stage_out_channels,
         deepen_factor=deepen_factor,
         widen_factor=widen_factor,
-        channel_attention=True,
         norm_cfg=norm_cfg,
         act_cfg=dict(type='SiLU', inplace=True),
-        init_cfg=dict(
-            type='Pretrained', prefix='backbone.', checkpoint=checkpoint)),
+        init_cfg=dict( type='Pretrained', prefix='backbone.', checkpoint=checkpoint)
+        ),
     neck=dict(
-        type='CSPNeXtPAFPN',
+        # type='CSPNeXtPAFPN',
+        # in_channels=[48, 128, 256],  # 替换原CSPNeXt的[256, 512, 1024]
+        # # in_channels=[256, 512, 1024],
+        # deepen_factor=deepen_factor,
+        # widen_factor=widen_factor,
+        # out_channels=256,
+        # num_csp_blocks=3,
+        # expand_ratio=0.5,
+        # norm_cfg=norm_cfg,
+        # act_cfg=dict(type='SiLU', inplace=True)
+        type='YOLOv8PAFPN',
         deepen_factor=deepen_factor,
         widen_factor=widen_factor,
-        in_channels=[256, 512, 1024],
-        out_channels=256,
+        in_channels=[256, 512, last_stage_out_channels],
+        out_channels=[256, 512, last_stage_out_channels],
         num_csp_blocks=3,
-        expand_ratio=0.5,
         norm_cfg=norm_cfg,
-        act_cfg=dict(type='SiLU', inplace=True)),
+        act_cfg=dict(type='SiLU', inplace=True)
+        ),
     bbox_head=dict(
         type='RTMDetRotatedHead',
         head_module=dict(
@@ -222,9 +251,9 @@ train_dataloader = dict(
     batch_size=train_batch_size_per_gpu,
     num_workers=train_num_workers,
     persistent_workers=persistent_workers,
-    pin_memory=True,
+    pin_memory=False,
     collate_fn=dict(type='yolov5_collate'),
-    sampler=dict(type='DefaultSampler', shuffle=True),
+    sampler=dict(type='DefaultSampler', shuffle=False),
     dataset=dict(
         type=dataset_type,
         data_root=data_root,
@@ -237,7 +266,7 @@ val_dataloader = dict(
     batch_size=val_batch_size_per_gpu,
     num_workers=val_num_workers,
     persistent_workers=persistent_workers,
-    pin_memory=True,
+    pin_memory=False,
     drop_last=False,
     sampler=dict(type='DefaultSampler', shuffle=False),
     dataset=dict(

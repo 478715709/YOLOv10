@@ -1,0 +1,461 @@
+angle_version = 'le90'
+backend_args = None
+base_lr = 0.00025
+batch_shapes_cfg = None
+checkpoint = 'https://download.openmmlab.com/mmclassification/v0/resnet/resnet50_8xb32_in1k_20210831-ea4938fc.pth'
+custom_hooks = [
+    dict(
+        ema_type='ExpMomentumEMA',
+        momentum=0.0002,
+        priority=49,
+        strict_load=False,
+        type='EMAHook',
+        update_buffers=True),
+]
+custom_imports = dict(
+    allow_failed_imports=False, imports=[
+        'mmpretrain.models.backbones',
+    ])
+data_root = 'data/split_ss_dota/'
+dataset_type = 'YOLOv5DOTADataset'
+deepen_factor = 1.0
+default_hooks = dict(
+    checkpoint=dict(
+        interval=1, max_keep_ckpts=2, save_best='auto', type='CheckpointHook'),
+    logger=dict(interval=10, type='LoggerHook'),
+    param_scheduler=dict(type='ParamSchedulerHook'),
+    sampler_seed=dict(type='DistSamplerSeedHook'),
+    timer=dict(type='IterTimerHook'),
+    visualization=dict(type='mmdet.DetVisualizationHook'))
+default_scope = 'mmyolo'
+dsl_topk = 13
+env_cfg = dict(
+    cudnn_benchmark=False,
+    dist_cfg=dict(backend='nccl'),
+    mp_cfg=dict(mp_start_method='fork', opencv_num_threads=0))
+img_scale = (
+    320,
+    320,
+)
+launcher = 'none'
+load_from = None
+log_level = 'INFO'
+log_processor = dict(by_epoch=True, type='LogProcessor', window_size=50)
+loss_bbox_weight = 2.0
+loss_cls_weight = 1.0
+lr_start_factor = 1e-05
+max_epochs = 30
+max_keep_ckpts = 2
+model = dict(
+    backbone=dict(
+        act_cfg=dict(inplace=True, type='SiLU'),
+        arch='P5',
+        deepen_factor=1.0,
+        init_cfg=dict(
+            checkpoint=
+            'https://download.openmmlab.com/mmclassification/v0/resnet/resnet50_8xb32_in1k_20210831-ea4938fc.pth',
+            prefix='backbone.',
+            type='Pretrained'),
+        last_stage_out_channels=1024,
+        norm_cfg=dict(type='BN'),
+        type='YOLOv8CSPDarknet',
+        widen_factor=1.0),
+    bbox_head=dict(
+        act_cfg=dict(inplace=True, type='SiLU'),
+        angle_coder=dict(type='mmrotate.PseudoAngleCoder'),
+        angle_version='le90',
+        bbox_coder=dict(angle_version='le90', type='DistanceAnglePointCoder'),
+        end2end=True,
+        export_permute=True,
+        featmap_strides=[
+            8,
+            16,
+            32,
+        ],
+        in_channels=256,
+        loss_angle=None,
+        loss_bbox=dict(
+            loss_weight=2.0, mode='linear', type='mmrotate.RotatedIoULoss'),
+        loss_cls=dict(
+            beta=2.0,
+            loss_weight=1.0,
+            type='mmdet.QualityFocalLoss',
+            use_sigmoid=True),
+        ne=1,
+        num_classes=15,
+        prior_generator=dict(
+            offset=0, strides=[
+                8,
+                16,
+                32,
+            ], type='mmdet.MlvlPointGenerator'),
+        reg_max=16,
+        type='YOLOv10OBBHead',
+        use_hbbox_loss=False),
+    data_preprocessor=dict(
+        bgr_to_rgb=False,
+        mean=[
+            103.53,
+            116.28,
+            123.675,
+        ],
+        std=[
+            57.375,
+            57.12,
+            58.395,
+        ],
+        type='YOLOv5DetDataPreprocessor'),
+    neck=dict(
+        act_cfg=dict(inplace=True, type='SiLU'),
+        deepen_factor=1.0,
+        in_channels=[
+            256,
+            512,
+            1024,
+        ],
+        norm_cfg=dict(type='BN'),
+        num_csp_blocks=3,
+        out_channels=256,
+        type='YOLOv8PAFPN',
+        widen_factor=1.0),
+    test_cfg=dict(
+        decode_with_angle=True,
+        max_per_img=500,
+        multi_label=True,
+        nms=dict(iou_threshold=0.1, type='nms_rotated'),
+        nms_pre=5000,
+        score_thr=0.05),
+    train_cfg=dict(
+        allowed_border=-1,
+        assigner=dict(
+            batch_iou=False,
+            iou_calculator=dict(type='mmrotate.RBboxOverlaps2D'),
+            num_classes=15,
+            topk=13,
+            type='BatchDynamicSoftLabelAssigner'),
+        debug=False,
+        pos_weight=-1),
+    type='YOLODetector')
+model_test_cfg = dict(
+    decode_with_angle=True,
+    max_per_img=500,
+    multi_label=True,
+    nms=dict(iou_threshold=0.1, type='nms_rotated'),
+    nms_pre=5000,
+    score_thr=0.05)
+norm_cfg = dict(type='BN')
+num_classes = 15
+optim_wrapper = dict(
+    optimizer=dict(lr=0.00025, type='AdamW', weight_decay=0.05),
+    paramwise_cfg=dict(
+        bias_decay_mult=0, bypass_duplicate=True, norm_decay_mult=0),
+    type='OptimWrapper')
+param_scheduler = [
+    dict(
+        begin=0, by_epoch=False, end=1000, start_factor=1e-05,
+        type='LinearLR'),
+    dict(
+        T_max=15,
+        begin=15,
+        by_epoch=True,
+        convert_to_iter_based=True,
+        end=30,
+        eta_min=1.25e-05,
+        type='CosineAnnealingLR'),
+]
+persistent_workers = False
+qfl_beta = 2.0
+random_rotate_ratio = 0.5
+resume = False
+rotate_rect_obj_labels = [
+    9,
+    11,
+]
+save_checkpoint_intervals = 1
+strides = [
+    8,
+    16,
+    32,
+]
+submission_dir = './work_dirs/yolov10_obb/submission'
+test_cfg = dict(type='TestLoop')
+test_data_prefix = 'test/images/'
+test_dataloader = dict(
+    batch_size=2,
+    dataset=dict(
+        ann_file='val/annfiles/',
+        batch_shapes_cfg=None,
+        data_prefix=dict(img_path='val/images/'),
+        data_root='data/split_ss_dota/',
+        pipeline=[
+            dict(backend_args=None, type='LoadImageFromFile'),
+            dict(keep_ratio=True, scale=(
+                320,
+                320,
+            ), type='mmdet.Resize'),
+            dict(
+                pad_val=dict(img=(
+                    114,
+                    114,
+                    114,
+                )),
+                size=(
+                    320,
+                    320,
+                ),
+                type='mmdet.Pad'),
+            dict(
+                _scope_='mmdet',
+                box_type='qbox',
+                type='LoadAnnotations',
+                with_bbox=True),
+            dict(
+                box_type_mapping=dict(gt_bboxes='rbox'),
+                type='mmrotate.ConvertBoxType'),
+            dict(
+                meta_keys=(
+                    'img_id',
+                    'img_path',
+                    'ori_shape',
+                    'img_shape',
+                    'scale_factor',
+                ),
+                type='mmdet.PackDetInputs'),
+        ],
+        test_mode=True,
+        type='YOLOv5DOTADataset'),
+    drop_last=False,
+    num_workers=0,
+    persistent_workers=False,
+    pin_memory=False,
+    sampler=dict(shuffle=False, type='DefaultSampler'))
+test_evaluator = dict(metric='mAP', type='mmrotate.DOTAMetric')
+test_pipeline = [
+    dict(backend_args=None, type='LoadImageFromFile'),
+    dict(keep_ratio=True, scale=(
+        320,
+        320,
+    ), type='mmdet.Resize'),
+    dict(
+        pad_val=dict(img=(
+            114,
+            114,
+            114,
+        )),
+        size=(
+            320,
+            320,
+        ),
+        type='mmdet.Pad'),
+    dict(
+        meta_keys=(
+            'img_id',
+            'img_path',
+            'ori_shape',
+            'img_shape',
+            'scale_factor',
+        ),
+        type='mmdet.PackDetInputs'),
+]
+train_ann_file = 'train/annfiles/'
+train_batch_size_per_gpu = 2
+train_cfg = dict(max_epochs=30, type='EpochBasedTrainLoop', val_interval=1)
+train_data_prefix = 'train/images/'
+train_dataloader = dict(
+    batch_size=2,
+    collate_fn=dict(type='yolov5_collate'),
+    dataset=dict(
+        ann_file='train/annfiles/',
+        data_prefix=dict(img_path='train/images/'),
+        data_root='data/split_ss_dota/',
+        filter_cfg=dict(filter_empty_gt=True),
+        pipeline=[
+            dict(backend_args=None, type='LoadImageFromFile'),
+            dict(box_type='qbox', type='LoadAnnotations', with_bbox=True),
+            dict(
+                box_type_mapping=dict(gt_bboxes='rbox'),
+                type='mmrotate.ConvertBoxType'),
+            dict(keep_ratio=True, scale=(
+                320,
+                320,
+            ), type='mmdet.Resize'),
+            dict(
+                direction=[
+                    'horizontal',
+                    'vertical',
+                    'diagonal',
+                ],
+                prob=0.75,
+                type='mmdet.RandomFlip'),
+            dict(
+                angle_range=180,
+                prob=0.5,
+                rect_obj_labels=[
+                    9,
+                    11,
+                ],
+                rotate_type='mmrotate.Rotate',
+                type='mmrotate.RandomRotate'),
+            dict(
+                pad_val=dict(img=(
+                    114,
+                    114,
+                    114,
+                )),
+                size=(
+                    320,
+                    320,
+                ),
+                type='mmdet.Pad'),
+            dict(angle_version='le90', type='RegularizeRotatedBox'),
+            dict(type='mmdet.PackDetInputs'),
+        ],
+        type='YOLOv5DOTADataset'),
+    num_workers=0,
+    persistent_workers=False,
+    pin_memory=False,
+    sampler=dict(shuffle=False, type='DefaultSampler'))
+train_num_workers = 0
+train_pipeline = [
+    dict(backend_args=None, type='LoadImageFromFile'),
+    dict(box_type='qbox', type='LoadAnnotations', with_bbox=True),
+    dict(
+        box_type_mapping=dict(gt_bboxes='rbox'),
+        type='mmrotate.ConvertBoxType'),
+    dict(keep_ratio=True, scale=(
+        320,
+        320,
+    ), type='mmdet.Resize'),
+    dict(
+        direction=[
+            'horizontal',
+            'vertical',
+            'diagonal',
+        ],
+        prob=0.75,
+        type='mmdet.RandomFlip'),
+    dict(
+        angle_range=180,
+        prob=0.5,
+        rect_obj_labels=[
+            9,
+            11,
+        ],
+        rotate_type='mmrotate.Rotate',
+        type='mmrotate.RandomRotate'),
+    dict(
+        pad_val=dict(img=(
+            114,
+            114,
+            114,
+        )),
+        size=(
+            320,
+            320,
+        ),
+        type='mmdet.Pad'),
+    dict(angle_version='le90', type='RegularizeRotatedBox'),
+    dict(type='mmdet.PackDetInputs'),
+]
+val_ann_file = 'val/annfiles/'
+val_batch_size_per_gpu = 2
+val_cfg = dict(type='ValLoop')
+val_data_prefix = 'val/images/'
+val_dataloader = dict(
+    batch_size=2,
+    dataset=dict(
+        ann_file='val/annfiles/',
+        batch_shapes_cfg=None,
+        data_prefix=dict(img_path='val/images/'),
+        data_root='data/split_ss_dota/',
+        pipeline=[
+            dict(backend_args=None, type='LoadImageFromFile'),
+            dict(keep_ratio=True, scale=(
+                320,
+                320,
+            ), type='mmdet.Resize'),
+            dict(
+                pad_val=dict(img=(
+                    114,
+                    114,
+                    114,
+                )),
+                size=(
+                    320,
+                    320,
+                ),
+                type='mmdet.Pad'),
+            dict(
+                _scope_='mmdet',
+                box_type='qbox',
+                type='LoadAnnotations',
+                with_bbox=True),
+            dict(
+                box_type_mapping=dict(gt_bboxes='rbox'),
+                type='mmrotate.ConvertBoxType'),
+            dict(
+                meta_keys=(
+                    'img_id',
+                    'img_path',
+                    'ori_shape',
+                    'img_shape',
+                    'scale_factor',
+                ),
+                type='mmdet.PackDetInputs'),
+        ],
+        test_mode=True,
+        type='YOLOv5DOTADataset'),
+    drop_last=False,
+    num_workers=0,
+    persistent_workers=False,
+    pin_memory=False,
+    sampler=dict(shuffle=False, type='DefaultSampler'))
+val_evaluator = dict(metric='mAP', type='mmrotate.DOTAMetric')
+val_num_workers = 0
+val_pipeline = [
+    dict(backend_args=None, type='LoadImageFromFile'),
+    dict(keep_ratio=True, scale=(
+        320,
+        320,
+    ), type='mmdet.Resize'),
+    dict(
+        pad_val=dict(img=(
+            114,
+            114,
+            114,
+        )),
+        size=(
+            320,
+            320,
+        ),
+        type='mmdet.Pad'),
+    dict(
+        _scope_='mmdet',
+        box_type='qbox',
+        type='LoadAnnotations',
+        with_bbox=True),
+    dict(
+        box_type_mapping=dict(gt_bboxes='rbox'),
+        type='mmrotate.ConvertBoxType'),
+    dict(
+        meta_keys=(
+            'img_id',
+            'img_path',
+            'ori_shape',
+            'img_shape',
+            'scale_factor',
+        ),
+        type='mmdet.PackDetInputs'),
+]
+vis_backends = [
+    dict(type='LocalVisBackend'),
+]
+visualizer = dict(
+    name='visualizer',
+    type='mmrotate.RotLocalVisualizer',
+    vis_backends=[
+        dict(type='LocalVisBackend'),
+    ])
+weight_decay = 0.05
+widen_factor = 1.0
+work_dir = './work_dirs\\yolov10_s_obb'

@@ -221,6 +221,19 @@ class BaseYOLONeck(BaseModule, metaclass=ABCMeta):
 
     def forward(self, inputs: List[torch.Tensor]) -> tuple:
         """Forward function."""
+    #     # ===================== 新增打印代码 =====================
+    # # 打印输入特征图的数量
+    #     print(f"\n[调试] Neck接收的特征图数量: {len(inputs)}")
+    #     print(f"[调试] 配置文件中定义的in_channels数量: {len(self.in_channels)}")
+    
+    # # 打印每个特征图的形状（批量大小, 通道数, 高度, 宽度）
+    #     print("[调试] 每个特征图的形状:")
+    #     for idx, feat in enumerate(inputs):
+    #         print(f"  特征图{idx+1}: 形状={feat.shape}, 通道数={feat.shape[1]}")
+    
+    # # 打印配置的in_channels
+    #     print(f"[调试] 配置的in_channels列表: {self.in_channels}")
+    # # ======================================================
         assert len(inputs) == len(self.in_channels)
         # reduce layers
         reduce_outs = []
